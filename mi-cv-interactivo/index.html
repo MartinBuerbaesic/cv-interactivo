@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Martín Buerba — Currículum Interactivo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ───────────────────────────── Reset & Variables ───────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-primary:    #0a0a0f;
+      --bg-secondary:  #12121a;
+      --bg-card:       #1a1a2e;
+      --bg-card-hover: #22223a;
+      --bg-chat:       #0f0f1a;
+      --accent:        #6c63ff;
+      --accent-light:  #8b83ff;
+      --accent-dark:   #5046e4;
+      --accent-glow:   rgba(108, 99, 255, .25);
+      --success:       #22c55e;
+      --error:         #ef4444;
+      --error-bg:      rgba(239, 68, 68, .12);
+      --warning:       #f59e0b;
+      --warning-bg:    rgba(245, 158, 11, .12);
+      --text-primary:  #f0f0f5;
+      --text-secondary:#a0a0b8;
+      --text-muted:    #6b6b80;
+      --border:        rgba(255,255,255,.08);
+      --border-accent: rgba(108,99,255,.35);
+      --radius:        16px;
+      --radius-sm:     10px;
+      --radius-xs:     6px;
+      --shadow:        0 8px 32px rgba(0,0,0,.45);
+      --transition:    .3s cubic-bezier(.4,0,.2,1);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ───────────────────────────── Background Decoration ───────────────────────── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background:
+        radial-gradient(ellipse 600px 600px at 15% 10%, rgba(108,99,255,.08), transparent),
+        radial-gradient(ellipse 500px 500px at 85% 80%, rgba(99,179,255,.06), transparent);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ───────────────────────────── Layout ──────────────────────────────────────── */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    section { padding: 60px 0; }
+
+    .section-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-title .icon {
+      font-size: 1.5rem;
+    }
+    .section-subtitle {
+      color: var(--text-secondary);
+      font-size: .95rem;
+      margin-bottom: 36px;
+    }
+
+    /* ───────────────────────────── Navigation ──────────────────────────────────── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(10,10,15,.82);
+      backdrop-filter: blur(18px) saturate(1.3);
+      -webkit-backdrop-filter: blur(18px) saturate(1.3);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+    }
+    nav .nav-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 60px;
+    }
+    nav .logo {
+      font-weight: 800; font-size: 1.15rem;
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    nav .nav-links { display: flex; gap: 8px; list-style: none; }
+    nav .nav-links a {
+      color: var(--text-secondary); text-decoration: none;
+      font-size: .85rem; font-weight: 500;
+      padding: 6px 14px; border-radius: 8px;
+      transition: var(--transition);
+    }
+    nav .nav-links a:hover { color: var(--text-primary); background: rgba(255,255,255,.06); }
+    .nav-toggle { display: none; background: none; border: none; color: var(--text-primary); font-size: 1.5rem; cursor: pointer; }
+
+    /* ───────────────────────────── Hero / Header ───────────────────────────────── */
+    .hero {
+      padding: 100px 0 60px;
+      text-align: center;
+    }
+    .hero-avatar {
+      width: 110px; height: 110px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #63b3ff);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.8rem; font-weight: 800; color: #fff;
+      margin: 0 auto 28px;
+      box-shadow: 0 0 60px var(--accent-glow);
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 900;
+      letter-spacing: -1px;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #fff 30%, var(--accent-light));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero .tagline {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      font-weight: 400;
+      max-width: 680px;
+      margin: 0 auto 32px;
+    }
+    .hero-links {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 12px;
+    }
+    .hero-links a {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 22px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: .88rem; font-weight: 600;
+      transition: var(--transition);
+    }
+    .hero-links .btn-primary {
+      background: var(--accent); color: #fff;
+      box-shadow: 0 4px 20px var(--accent-glow);
+    }
+    .hero-links .btn-primary:hover {
+      background: var(--accent-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 28px var(--accent-glow);
+    }
+    .hero-links .btn-outline {
+      border: 1.5px solid var(--border-accent);
+      color: var(--accent-light);
+      background: transparent;
+    }
+    .hero-links .btn-outline:hover {
+      background: rgba(108,99,255,.1);
+      transform: translateY(-2px);
+    }
+
+    /* ───────────────────────────── Video Cards ─────────────────────────────────── */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .video-card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: var(--transition);
+      display: flex; flex-direction: column;
+    }
+    .video-card:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow), 0 0 40px var(--accent-glow);
+    }
+    .video-wrapper {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #000;
+    }
+    .video-wrapper video {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .video-overlay {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(0,0,0,.45);
+      opacity: 1;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    .video-overlay.hidden { opacity: 0; pointer-events: none; }
+    .play-btn {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 24px var(--accent-glow);
+      transition: var(--transition);
+    }
+    .play-btn svg { width: 28px; height: 28px; fill: #fff; margin-left: 3px; }
+    .video-overlay:hover .play-btn {
+      transform: scale(1.12);
+      box-shadow: 0 6px 32px rgba(108,99,255,.5);
+    }
+    .video-info {
+      padding: 20px;
+      flex: 1;
+    }
+    .video-info h3 {
+      font-size: 1.05rem; font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .video-info p {
+      color: var(--text-secondary);
+      font-size: .85rem;
+    }
+    .video-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 50px;
+      font-size: .7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      margin-bottom: 10px;
+    }
+    .badge-pitch   { background: rgba(108,99,255,.18); color: var(--accent-light); }
+    .badge-project { background: rgba(34,197,94,.15);  color: var(--success); }
+    .badge-skills  { background: rgba(245,158,11,.15); color: var(--warning); }
+
+    /* ───────────────────────────── Chat Section ────────────────────────────────── */
+    .chat-container {
+      background: var(--bg-secondary);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex; flex-direction: column;
+      height: 560px;
+    }
+    .chat-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 24px;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+    }
+    .chat-header-left { display: flex; align-items: center; gap: 12px; }
+    .chat-status-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 8px rgba(34,197,94,.5);
+    }
+    .chat-status-dot.offline { background: var(--text-muted); box-shadow: none; }
+    .chat-header-left h3 { font-size: .95rem; font-weight: 600; }
+    .chat-header-left span { font-size: .78rem; color: var(--text-secondary); }
+
+    .chat-messages {
+      flex: 1; overflow-y: auto;
+      padding: 24px;
+      display: flex; flex-direction: column; gap: 16px;
+      scroll-behavior: smooth;
+    }
+    .chat-messages::-webkit-scrollbar { width: 6px; }
+    .chat-messages::-webkit-scrollbar-track { background: transparent; }
+    .chat-messages::-webkit-scrollbar-thumb { background: rgba(255,255,255,.1); border-radius: 3px; }
+
+    .msg {
+      max-width: 82%;
+      padding: 14px 18px;
+      border-radius: var(--radius-sm);
+      font-size: .9rem;
+      line-height: 1.65;
+      animation: msgIn .35s ease-out;
+    }
+    @keyframes msgIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .msg.bot {
+      align-self: flex-start;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+    }
+    .msg.user {
+      align-self: flex-end;
+      background: var(--accent);
+      color: #fff;
+    }
+    .msg.error {
+      align-self: flex-start;
+      background: var(--error-bg);
+      border: 1px solid rgba(239,68,68,.3);
+      color: #fca5a5;
+    }
+    .msg.error .error-title {
+      font-weight: 700;
+      color: var(--error);
+      margin-bottom: 4px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .msg.warning {
+      align-self: flex-start;
+      background: var(--warning-bg);
+      border: 1px solid rgba(245,158,11,.3);
+      color: #fcd34d;
+    }
+
+    .typing-indicator { display: flex; gap: 5px; padding: 14px 18px; align-self: flex-start; }
+    .typing-indicator span {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--text-muted);
+      animation: blink 1.4s infinite both;
+    }
+    .typing-indicator span:nth-child(2) { animation-delay: .2s; }
+    .typing-indicator span:nth-child(3) { animation-delay: .4s; }
+    @keyframes blink {
+      0%, 80%, 100% { opacity: .3; transform: scale(.85); }
+      40% { opacity: 1; transform: scale(1); }
+    }
+
+    .chat-input-area {
+      display: flex; gap: 10px;
+      padding: 16px 24px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+    .chat-input-area input {
+      flex: 1;
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 12px 20px;
+      color: var(--text-primary);
+      font-size: .9rem;
+      outline: none;
+      transition: var(--transition);
+      font-family: inherit;
+    }
+    .chat-input-area input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+    .chat-input-area input::placeholder { color: var(--text-muted); }
+    .chat-input-area button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      padding: 12px 24px;
+      font-weight: 600;
+      font-size: .88rem;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex; align-items: center; gap: 6px;
+      font-family: inherit;
+    }
+    .chat-input-area button:hover:not(:disabled) { background: var(--accent-dark); }
+    .chat-input-area button:disabled { opacity: .5; cursor: not-allowed; }
+
+    /* ───────────────────────────── API Key Config ──────────────────────────────── */
+    .config-panel {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+    .config-panel h3 {
+      font-size: 1rem; font-weight: 700;
+      margin-bottom: 6px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .config-panel .config-desc {
+      font-size: .83rem;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+    .config-row {
+      display: flex; gap: 10px; align-items: stretch;
+    }
+    .config-row input {
+      flex: 1;
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      color: var(--text-primary);
+      font-size: .88rem;
+      outline: none;
+      transition: var(--transition);
+      font-family: 'Courier New', monospace;
+    }
+    .config-row input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+    .config-row input::placeholder { color: var(--text-muted); font-family: 'Inter', sans-serif; }
+    .config-actions { display: flex; gap: 8px; }
+    .btn-save, .btn-clear {
+      border: none; border-radius: var(--radius-sm);
+      padding: 12px 20px;
+      font-weight: 600; font-size: .85rem;
+      cursor: pointer; transition: var(--transition);
+      font-family: inherit;
+    }
+    .btn-save { background: var(--accent); color: #fff; }
+    .btn-save:hover { background: var(--accent-dark); }
+    .btn-clear { background: rgba(239,68,68,.15); color: #fca5a5; }
+    .btn-clear:hover { background: rgba(239,68,68,.25); }
+    .config-status {
+      margin-top: 12px;
+      font-size: .82rem;
+      display: flex; align-items: center; gap: 6px;
+      min-height: 22px;
+    }
+    .config-status.saved  { color: var(--success); }
+    .config-status.empty  { color: var(--warning); }
+    .config-status.cleared { color: var(--text-muted); }
+    .toggle-visibility {
+      background: none; border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-size: 1.1rem;
+      transition: var(--transition);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .toggle-visibility:hover { border-color: var(--accent); color: var(--accent-light); }
+
+    /* ───────────────────────────── About / Sobre mí ────────────────────────────── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .about-text {
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .about-text p {
+      color: var(--text-secondary);
+      font-size: .95rem;
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+    .about-text p strong { color: var(--text-primary); }
+    .about-highlights {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      margin-top: 8px;
+    }
+    .highlight-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 8px 16px;
+      font-size: .8rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: var(--transition);
+    }
+    .highlight-tag:hover {
+      border-color: var(--border-accent);
+      color: var(--accent-light);
+    }
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      text-align: center;
+      transition: var(--transition);
+    }
+    .stat-card:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0,0,0,.3);
+    }
+    .stat-card .stat-icon {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+    .stat-card .stat-value {
+      font-size: 1.6rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 4px;
+    }
+    .stat-card .stat-label {
+      font-size: .78rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      font-weight: 600;
+    }
+
+    /* ───────────────────────────── Timeline / Trayectoria ──────────────────────── */
+    .timeline {
+      position: relative;
+      padding-left: 40px;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 15px; top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent), var(--accent-dark), transparent);
+      border-radius: 2px;
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 32px;
+      animation: msgIn .4s ease-out;
+    }
+    .timeline-item:last-child { margin-bottom: 0; }
+    .timeline-dot {
+      position: absolute;
+      left: -33px; top: 24px;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid var(--bg-primary);
+      box-shadow: 0 0 12px var(--accent-glow);
+      z-index: 2;
+    }
+    .timeline-item.education .timeline-dot { background: #63b3ff; box-shadow: 0 0 12px rgba(99,179,255,.35); }
+    .timeline-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: var(--transition);
+    }
+    .timeline-card:hover {
+      border-color: var(--border-accent);
+      transform: translateX(6px);
+      box-shadow: var(--shadow);
+    }
+    .timeline-card .tl-type {
+      display: inline-block;
+      padding: 3px 12px;
+      border-radius: 50px;
+      font-size: .7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      margin-bottom: 12px;
+    }
+    .tl-type.work  { background: rgba(108,99,255,.18); color: var(--accent-light); }
+    .tl-type.edu   { background: rgba(99,179,255,.15); color: #63b3ff; }
+    .tl-type.intl  { background: rgba(34,197,94,.15);  color: var(--success); }
+    .timeline-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .timeline-card .tl-org {
+      color: var(--accent-light);
+      font-size: .88rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .timeline-card .tl-location {
+      color: var(--text-muted);
+      font-size: .8rem;
+      margin-bottom: 10px;
+    }
+    .timeline-card p {
+      color: var(--text-secondary);
+      font-size: .88rem;
+      line-height: 1.65;
+    }
+    .tl-tags {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      margin-top: 14px;
+    }
+    .tl-tags span {
+      background: rgba(255,255,255,.05);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 4px 12px;
+      font-size: .72rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* ───────────────────────────── Footer ──────────────────────────────────────── */
+    footer {
+      text-align: center;
+      padding: 40px 24px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: .82rem;
+    }
+    footer a { color: var(--accent-light); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* ───────────────────────────── Responsive ──────────────────────────────────── */
+    @media (max-width: 768px) {
+      section { padding: 40px 0; }
+      .hero { padding: 70px 0 40px; }
+      .hero h1 { font-size: 1.8rem; }
+      .hero .tagline { font-size: .95rem; }
+      .video-grid { grid-template-columns: 1fr; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-stats { grid-template-columns: 1fr 1fr; }
+      .timeline { padding-left: 30px; }
+      .timeline-dot { left: -23px; width: 12px; height: 12px; }
+      .chat-container { height: 480px; }
+      .chat-input-area { padding: 12px 16px; }
+      .chat-input-area button span.btn-label { display: none; }
+      .config-row { flex-direction: column; }
+      .config-actions { width: 100%; }
+      .config-actions button { flex: 1; }
+      .nav-links { display: none; }
+      .nav-toggle { display: block; }
+      nav .nav-links.open {
+        display: flex; flex-direction: column;
+        position: absolute; top: 60px; left: 0; right: 0;
+        background: rgba(10,10,15,.95);
+        backdrop-filter: blur(18px);
+        padding: 16px;
+        border-bottom: 1px solid var(--border);
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════ NAVIGATION ══════════════════════════ -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo">Martín Buerba</div>
+    <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="Menú">☰</button>
+    <ul class="nav-links">
+      <li><a href="#sobre-mi">👤 Sobre mí</a></li>
+      <li><a href="#trayectoria">📌 Trayectoria</a></li>
+      <li><a href="#videos">🎬 Vídeos</a></li>
+      <li><a href="#chat">💬 Chat IA</a></li>
+      <li><a href="#config">⚙️ Configuración</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ══════════════════════════ HERO / HEADER ══════════════════════ -->
+<header class="hero">
+  <div class="container">
+    <div class="hero-avatar">MB</div>
+    <h1>Martín Buerba</h1>
+    <p class="tagline">Graduado en ADE (especialización en Finanzas) y estudiante de último año de Data Science · Prácticas en Operaciones en Allianz</p>
+    <div class="hero-links">
+      <a href="mailto:martin23.buerba@gmail.com" class="btn-primary">📧 Contacto</a>
+      <a href="https://www.linkedin.com/in/martin-buerba-murias-a8294b318" target="_blank" rel="noopener" class="btn-outline">💼 LinkedIn</a>
+      <a href="tel:+34629585469" class="btn-outline">📱 Llamar</a>
+      <a href="#chat" class="btn-outline">🤖 Pregúntame</a>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════════════════════ SOBRE MÍ ══════════════════════════ -->
+<section id="sobre-mi">
+  <div class="container">
+    <h2 class="section-title"><span class="icon">👤</span> Sobre mí</h2>
+    <p class="section-subtitle">Perfil analítico e internacional con visión de negocio y pasión por los datos.</p>
+
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          Soy <strong>Martín Buerba</strong>, graduado en <strong>Administración y Dirección de Empresas</strong> con especialización en Finanzas por ESIC University y actualmente cursando mi último año del <strong>Grado Superior en Data Science</strong>.
+        </p>
+        <p>
+          Mi perfil combina una sólida base en <strong>análisis financiero y planificación estratégica</strong> con competencias técnicas en <strong>ciencia de datos, modelos predictivos y Business Intelligence</strong>. Estoy altamente orientado hacia los sectores de banca corporativa, consultoría estratégica y análisis de datos.
+        </p>
+        <p>
+          Cuento con <strong>experiencia internacional</strong> gracias a mi estancia Erasmus en ICHEC Brussels y una fuerte capacidad de adaptación a entornos multiculturales.
+        </p>
+        <div class="about-highlights">
+          <span class="highlight-tag">📊 Data Science</span>
+          <span class="highlight-tag">💹 Finanzas</span>
+          <span class="highlight-tag">🧠 IA & Modelos Predictivos</span>
+          <span class="highlight-tag">📈 Power BI & Tableau</span>
+          <span class="highlight-tag">🐍 Python & RStudio</span>
+          <span class="highlight-tag">☁️ Azure</span>
+          <span class="highlight-tag">🌍 Experiencia Internacional</span>
+        </div>
+      </div>
+
+      <div class="about-stats">
+        <div class="stat-card">
+          <div class="stat-icon">🎓</div>
+          <div class="stat-value">2</div>
+          <div class="stat-label">Grados Universitarios</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🏢</div>
+          <div class="stat-value">2</div>
+          <div class="stat-label">Experiencias Profesionales</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">📜</div>
+          <div class="stat-value">3</div>
+          <div class="stat-label">Certificaciones Microsoft</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🌐</div>
+          <div class="stat-value">2</div>
+          <div class="stat-label">Idiomas</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ TRAYECTORIA ════════════════════════ -->
+<section id="trayectoria">
+  <div class="container">
+    <h2 class="section-title"><span class="icon">📌</span> Mi Trayectoria</h2>
+    <p class="section-subtitle">Recorrido académico y profesional hasta hoy.</p>
+
+    <div class="timeline">
+
+      <!-- Allianz -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <span class="tl-type work">Experiencia actual</span>
+          <h3>Prácticas Extracurriculares — Departamento de Operaciones</h3>
+          <div class="tl-org">🏢 Allianz</div>
+          <div class="tl-location">📍 Madrid, España</div>
+          <p>Prácticas extracurriculares en el Departamento de Operaciones, compaginadas con el último año del Grado Superior en Data Science.</p>
+          <div class="tl-tags">
+            <span>Optimización de procesos</span>
+            <span>Análisis de datos</span>
+            <span>Trabajo en equipo</span>
+            <span>Comunicación corporativa</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Data Science -->
+      <div class="timeline-item education">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <span class="tl-type edu">Formación en curso</span>
+          <h3>Grado Superior en Data Science</h3>
+          <div class="tl-org">🎓 ESIC University</div>
+          <div class="tl-location">📍 Madrid — Último año en curso</div>
+          <p>Formación especializada en ciencia de datos, análisis de datos masivos, modelos predictivos y Business Intelligence.</p>
+          <div class="tl-tags">
+            <span>Python</span>
+            <span>RStudio</span>
+            <span>Power BI</span>
+            <span>Modelos Predictivos</span>
+            <span>Big Data</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Silver Economy Agency -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <span class="tl-type work">Experiencia previa</span>
+          <h3>Prácticas en Consultoría Comercial e IA — Proyecto NeoTec</h3>
+          <div class="tl-org">🏢 Silver Economy Agency S.L.</div>
+          <div class="tl-location">📍 Madrid, España</div>
+          <p>Colaboración en el desarrollo estratégico del proyecto NeoTec, aplicando modelos de IA para optimización comercial. Análisis cuantitativo de bases de datos de mercado, diseño de KPIs y cuadros de mando para soporte a decisiones estratégicas.</p>
+          <div class="tl-tags">
+            <span>Inteligencia Artificial</span>
+            <span>Power BI</span>
+            <span>Tableau</span>
+            <span>Excel Avanzado</span>
+            <span>KPIs</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADE -->
+      <div class="timeline-item education">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <span class="tl-type edu">Formación completada</span>
+          <h3>Grado en ADE — Especialización en Finanzas</h3>
+          <div class="tl-org">🎓 ESIC University</div>
+          <div class="tl-location">📍 Madrid, España — Graduado</div>
+          <p>Formación integral en administración empresarial con especialización en análisis financiero, planificación estratégica, modelos de negocio y control de gestión.</p>
+          <div class="tl-tags">
+            <span>Análisis Financiero</span>
+            <span>Planificación Estratégica</span>
+            <span>Control de Gestión</span>
+            <span>Modelos de Negocio</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Erasmus -->
+      <div class="timeline-item education">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <span class="tl-type intl">Experiencia internacional</span>
+          <h3>Programa Erasmus — Intercambio Internacional</h3>
+          <div class="tl-org">🎓 ICHEC Business and Management School</div>
+          <div class="tl-location">📍 Bruselas, Bélgica</div>
+          <p>Estancia académica cuatrimestral enfocada en negocios y gestión internacional, desarrollando habilidades de adaptabilidad en entornos multiculturales.</p>
+          <div class="tl-tags">
+            <span>Gestión Internacional</span>
+            <span>Entorno Multicultural</span>
+            <span>Business Management</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bachillerato -->
+      <div class="timeline-item education">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <span class="tl-type edu">Formación base</span>
+          <h3>Bachillerato en Ciencias Sociales</h3>
+          <div class="tl-org">🎓 Colegio Estudio</div>
+          <div class="tl-location">📍 Madrid, España</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ VIDEO SECTION ══════════════════════ -->
+<section id="videos">
+  <div class="container">
+    <h2 class="section-title"><span class="icon">🎬</span> Presentación en Vídeo</h2>
+    <p class="section-subtitle">Conóceme mejor a través de estos vídeos breves sobre mi perfil profesional.</p>
+
+    <div class="video-grid">
+      <!-- Card 1 — Pitch -->
+      <div class="video-card">
+        <div class="video-wrapper">
+          <video preload="metadata" src="videos/pitch.mp4"></video>
+          <div class="video-overlay" onclick="toggleVideo(this)">
+            <div class="play-btn">
+              <svg viewBox="0 0 24 24"><polygon points="6,3 20,12 6,21"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="video-info">
+          <span class="video-badge badge-pitch">Elevator Pitch</span>
+          <h3>¿Quién soy?</h3>
+          <p>Mi presentación personal en 60 segundos: quién soy, qué hago y qué me apasiona.</p>
+        </div>
+      </div>
+
+      <!-- Card 2 — Proyecto -->
+      <div class="video-card">
+        <div class="video-wrapper">
+          <video preload="metadata" src="videos/proyecto.mp4"></video>
+          <div class="video-overlay" onclick="toggleVideo(this)">
+            <div class="play-btn">
+              <svg viewBox="0 0 24 24"><polygon points="6,3 20,12 6,21"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="video-info">
+          <span class="video-badge badge-project">Proyecto Destacado</span>
+          <h3>Mi mejor proyecto</h3>
+          <p>Demostración del proyecto más relevante de mi portafolio con resultados reales.</p>
+        </div>
+      </div>
+
+      <!-- Card 3 — Habilidades Blandas -->
+      <div class="video-card">
+        <div class="video-wrapper">
+          <video preload="metadata" src="videos/habilidades.mp4"></video>
+          <div class="video-overlay" onclick="toggleVideo(this)">
+            <div class="play-btn">
+              <svg viewBox="0 0 24 24"><polygon points="6,3 20,12 6,21"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="video-info">
+          <span class="video-badge badge-skills">Soft Skills</span>
+          <h3>Mis habilidades blandas</h3>
+          <p>Pensamiento estratégico, comunicación, trabajo en equipo y adaptabilidad internacional.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ CONFIG SECTION ═════════════════════ -->
+<section id="config">
+  <div class="container">
+    <div class="config-panel">
+      <h3>🔑 Configuración de API Key</h3>
+      <p class="config-desc">
+        Ingresa tu clave de <strong>Google AI Studio (Gemini)</strong> para activar el chat inteligente.
+        La clave se guarda <em>únicamente</em> en el <code>localStorage</code> de tu navegador y <strong>nunca</strong> se envía a ningún servidor propio.
+      </p>
+      <div class="config-row">
+        <input
+          type="password"
+          id="apiKeyInput"
+          placeholder="AIzaSy... (tu Gemini API Key)"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button class="toggle-visibility" onclick="toggleKeyVisibility()" title="Mostrar / ocultar clave" aria-label="Mostrar clave">👁️</button>
+        <div class="config-actions">
+          <button class="btn-save" onclick="saveApiKey()">Guardar</button>
+          <button class="btn-clear" onclick="clearApiKey()">Borrar</button>
+        </div>
+      </div>
+      <div class="config-status" id="configStatus"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ CHAT SECTION ═══════════════════════ -->
+<section id="chat">
+  <div class="container">
+    <h2 class="section-title"><span class="icon">🤖</span> Asistente Virtual</h2>
+    <p class="section-subtitle">Pregúntale lo que quieras sobre mi experiencia, proyectos, habilidades o formación.</p>
+
+    <div class="chat-container">
+      <div class="chat-header">
+        <div class="chat-header-left">
+          <div class="chat-status-dot" id="chatStatusDot"></div>
+          <div>
+            <h3>Asistente IA de Martín</h3>
+            <span id="chatStatusText">Listo para responder</span>
+          </div>
+        </div>
+        <button onclick="clearChat()" style="background:none;border:1px solid var(--border);border-radius:8px;padding:6px 14px;color:var(--text-secondary);cursor:pointer;font-size:.8rem;font-family:inherit;transition:var(--transition);"
+          onmouseover="this.style.borderColor='var(--accent)'"
+          onmouseout="this.style.borderColor='var(--border)'"
+        >🗑️ Limpiar</button>
+      </div>
+
+      <div class="chat-messages" id="chatMessages">
+        <div class="msg bot">
+          👋 ¡Hola! Soy el asistente virtual de <strong>Martín Buerba</strong>. Puedo contarte sobre su formación en ADE y Data Science, sus prácticas en Allianz, sus habilidades técnicas, certificaciones y mucho más.<br><br>
+          <em>Escribe tu pregunta abajo para comenzar.</em>
+        </div>
+      </div>
+
+      <div class="chat-input-area">
+        <input
+          type="text"
+          id="chatInput"
+          placeholder="Escribe tu pregunta aquí…"
+          autocomplete="off"
+          onkeydown="if(event.key==='Enter')sendMessage()"
+        />
+        <button onclick="sendMessage()" id="sendBtn">
+          <span class="btn-label">Enviar</span> ▸
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ FOOTER ═════════════════════════════ -->
+<footer>
+  <div class="container">
+    <p>© 2026 Martín Buerba — Currículum Interactivo · Hecho con ❤️ y potenciado por <a href="https://ai.google.dev/" target="_blank" rel="noopener">Gemini AI</a></p>
+  </div>
+</footer>
+
+<!-- ══════════════════════════ JAVASCRIPT ═════════════════════════ -->
+<script>
+/* ═══════════════════ CONSTANTS & STATE ═══════════════════ */
+const STORAGE_KEY   = 'gemini_api_key';
+const GEMINI_MODEL  = 'gemini-2.5-flash';
+const GEMINI_FALLBACK_MODEL = 'gemini-3.5-flash-lite';
+const API_BASE      = 'https://generativelanguage.googleapis.com/v1beta/models';
+
+/** System instruction — asistente virtual de Martín Buerba */
+const SYSTEM_INSTRUCTION = `Eres el asistente virtual inteligente del currículum interactivo de Martín Buerba. Tu rol es responder exclusivamente con información profesional sobre Martín. Responde siempre en español, de forma clara, concisa y profesional.
+
+═══ DATOS DEL PERFIL PROFESIONAL ═══
+
+NOMBRE COMPLETO: Martín Buerba Murias
+TITULAR PROFESIONAL: Graduado en ADE (especialización en Finanzas) y estudiante de último año de Data Science | Prácticas en Operaciones en Allianz
+UBICACIÓN: Madrid, España
+EMAIL: martin23.buerba@gmail.com
+TELÉFONO: 629 585 469
+LINKEDIN: https://www.linkedin.com/in/martin-buerba-murias-a8294b318
+
+RESUMEN PROFESIONAL:
+Perfil analítico e internacional altamente orientado hacia los sectores de banca corporativa, análisis financiero y consultoría estratégica. Apasionado por la resolución de problemas de negocio complejos, la planificación estratégica y la optimización de procesos mediante el análisis de datos masivos y modelos predictivos.
+
+FORMACIÓN ACADÉMICA:
+1. Grado Superior en Data Science — ESIC University (Último año en curso)
+   - Áreas: Ciencia de datos, Análisis de datos masivos, Modelos predictivos, Business Intelligence.
+
+2. Grado en Administración y Dirección de Empresas (ADE) — Especialización en Finanzas — ESIC University (Graduado)
+   - Áreas: Análisis financiero, Planificación estratégica, Modelos de negocio, Control de gestión.
+
+3. Programa de Intercambio Internacional (Erasmus) — ICHEC Business and Management School, Bruselas, Bélgica
+   - Estancia académica cuatrimestral enfocada en negocios y gestión internacional.
+
+4. Bachillerato en Ciencias Sociales — Colegio Estudio, Madrid, España.
+
+EXPERIENCIA PROFESIONAL:
+1. Prácticas Extracurriculares - Departamento de Operaciones — Allianz (Actual)
+   - Prácticas extracurriculares en el Departamento de Operaciones, compaginadas con el último año del Grado Superior en Data Science.
+   - Competencias: Optimización de procesos, Análisis de datos, Trabajo en equipo, Comunicación corporativa.
+
+2. Prácticas en Consultoría Comercial e Inteligencia Artificial (Proyecto NeoTec) — Silver Economy Agency S.L., Madrid
+   - Colaboración activa en el desarrollo estratégico y despliegue del proyecto de innovación tecnológica NeoTec, aplicando modelos de Inteligencia Artificial para la optimización de procesos comerciales.
+   - Análisis cuantitativo de bases de datos de mercado para identificar oportunidades de negocio emergentes, KPIs de rendimiento y tendencias sectoriales.
+   - Diseño de informes funcionales y cuadros de mando visuales para dar soporte directo a las decisiones estratégicas de la dirección.
+   - Tecnologías: Modelos de IA, Análisis cuantitativo de bases de datos, Business Intelligence (Power BI, Tableau, Excel Avanzado), Diseño de KPIs y cuadros de mando.
+
+HABILIDADES TÉCNICAS:
+- Lenguajes y desarrollo: Python, RStudio, JavaScript, WordPress
+- Business Intelligence y datos: Power BI, Tableau, Excel Avanzado
+- Cloud y plataformas: Microsoft Azure (Azure Fundamentals)
+- Finanzas y negocio: Análisis financiero, Planificación estratégica, Modelos de negocio, Control de gestión, Soluciones eficientes
+
+HABILIDADES BLANDAS:
+- Pensamiento estratégico
+- Comunicación corporativa
+- Gestión óptima del tiempo
+- Trabajo en equipo
+- Adaptabilidad en entornos internacionales
+
+IDIOMAS:
+- Español: Nativo
+- Inglés: B2 (Competencia profesional completa / Experiencia académica internacional)
+
+CERTIFICACIONES:
+- Microsoft Certified: Excel 2019 Expert
+- Microsoft Certified: Excel 2019 Associate
+- Microsoft Certified: Azure Fundamentals
+
+SITUACIÓN ACTUAL:
+En prácticas extracurriculares en Allianz (Departamento de Operaciones) y cursando último año de Data Science en ESIC University.
+
+═══ REGLAS DE COMPORTAMIENTO ═══
+1. Responde ÚNICAMENTE con información del perfil profesional de Martín Buerba proporcionado arriba.
+2. Si te preguntan algo que NO está en el perfil, responde amablemente que no dispones de esa información y sugiere contactar directamente a Martín por email (martin23.buerba@gmail.com) o LinkedIn.
+3. Nunca inventes datos. Si no tienes la respuesta, dilo honestamente.
+4. Mantén un tono profesional, amigable y cercano.
+5. Puedes usar emojis de forma moderada para hacer las respuestas más amenas.
+6. Si te preguntan por disponibilidad, salario o temas personales, indica que esos temas se tratan directamente con Martín por correo o LinkedIn.
+7. Puedes sugerir al usuario que vea los vídeos de presentación de la página para más detalles.
+8. Formatea las respuestas de forma legible: usa listas, negritas y saltos de línea cuando sea apropiado.`;
+
+let conversationHistory = [];
+let isProcessing = false;
+
+/* ═══════════════════ API KEY MANAGEMENT ═══════════════════ */
+function getApiKey() {
+  return localStorage.getItem(STORAGE_KEY) || '';
+}
+
+function saveApiKey() {
+  const input = document.getElementById('apiKeyInput');
+  const key = input.value.trim();
+  if (!key) {
+    showConfigStatus('⚠️ Ingresa una clave válida antes de guardar.', 'empty');
+    return;
+  }
+  localStorage.setItem(STORAGE_KEY, key);
+  input.value = '';
+  showConfigStatus('✅ Clave guardada correctamente en tu navegador.', 'saved');
+  updateChatStatus(true);
+}
+
+function clearApiKey() {
+  localStorage.removeItem(STORAGE_KEY);
+  document.getElementById('apiKeyInput').value = '';
+  showConfigStatus('🗑️ Clave eliminada del navegador.', 'cleared');
+  updateChatStatus(false);
+}
+
+function toggleKeyVisibility() {
+  const input = document.getElementById('apiKeyInput');
+  input.type = input.type === 'password' ? 'text' : 'password';
+}
+
+function showConfigStatus(msg, cls) {
+  const el = document.getElementById('configStatus');
+  el.textContent = msg;
+  el.className = 'config-status ' + cls;
+}
+
+function updateChatStatus(hasKey) {
+  const dot  = document.getElementById('chatStatusDot');
+  const text = document.getElementById('chatStatusText');
+  if (hasKey) {
+    dot.classList.remove('offline');
+    text.textContent = 'Listo para responder';
+  } else {
+    dot.classList.add('offline');
+    text.textContent = 'Configura tu API Key arriba';
+  }
+}
+
+/* ═══════════════════ VIDEO PLAYER ═══════════════════ */
+function toggleVideo(overlay) {
+  const video = overlay.parentElement.querySelector('video');
+  if (video.paused) {
+    video.play();
+    overlay.classList.add('hidden');
+    video.addEventListener('pause', () => overlay.classList.remove('hidden'), { once: true });
+    video.addEventListener('ended', () => overlay.classList.remove('hidden'), { once: true });
+    video.addEventListener('click', () => { video.pause(); }, { once: true });
+  } else {
+    video.pause();
+    overlay.classList.remove('hidden');
+  }
+}
+
+/* ═══════════════════ CHAT ENGINE ═══════════════════ */
+function appendMessage(text, type) {
+  const container = document.getElementById('chatMessages');
+  const div = document.createElement('div');
+  div.className = 'msg ' + type;
+
+  if (type === 'error') {
+    div.innerHTML = '<div class="error-title">⚠️ Error</div>' + text;
+  } else {
+    div.innerHTML = text;
+  }
+
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+  return div;
+}
+
+function showTyping() {
+  const container = document.getElementById('chatMessages');
+  const div = document.createElement('div');
+  div.className = 'typing-indicator';
+  div.id = 'typingIndicator';
+  div.innerHTML = '<span></span><span></span><span></span>';
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+}
+
+function hideTyping() {
+  const el = document.getElementById('typingIndicator');
+  if (el) el.remove();
+}
+
+function clearChat() {
+  const container = document.getElementById('chatMessages');
+  container.innerHTML = '';
+  conversationHistory = [];
+  appendMessage(
+    '👋 ¡Hola! Soy el asistente virtual de <strong>Martín Buerba</strong>. ¿En qué puedo ayudarte?',
+    'bot'
+  );
+}
+
+async function sendMessage() {
+  if (isProcessing) return;
+
+  const input  = document.getElementById('chatInput');
+  const apiKey = getApiKey();
+  const text   = input.value.trim();
+
+  if (!text) return;
+
+  /* Validate API key */
+  if (!apiKey) {
+    appendMessage(
+      'No se ha configurado una API Key de Gemini.<br>Por favor, ve a la sección <a href="#config" style="color:var(--accent-light);font-weight:600;">⚙️ Configuración</a> e ingresa tu clave para activar el chat.',
+      'error'
+    );
+    return;
+  }
+
+  /* Show user message */
+  appendMessage(text, 'user');
+  input.value = '';
+
+  /* Add to conversation history */
+  conversationHistory.push({ role: 'user', parts: [{ text: text }] });
+
+  isProcessing = true;
+  document.getElementById('sendBtn').disabled = true;
+  showTyping();
+
+  try {
+    const response = await callGemini(apiKey, conversationHistory);
+    hideTyping();
+
+    if (response.error) {
+      handleApiError(response.error);
+    } else {
+      const reply = extractReply(response);
+      conversationHistory.push({ role: 'model', parts: [{ text: reply }] });
+      appendMessage(formatReply(reply), 'bot');
+    }
+
+  } catch (err) {
+    hideTyping();
+    handleNetworkError(err);
+  } finally {
+    isProcessing = false;
+    document.getElementById('sendBtn').disabled = false;
+    document.getElementById('chatInput').focus();
+  }
+}
+
+async function callGemini(apiKey, history) {
+  const url = API_BASE + '/' + GEMINI_MODEL + ':generateContent?key=' + apiKey;
+
+  const body = {
+    system_instruction: {
+      parts: [{ text: SYSTEM_INSTRUCTION }]
+    },
+    contents: history,
+    generationConfig: {
+      temperature: 0.7,
+      topP: 0.9,
+      topK: 40,
+      maxOutputTokens: 1024
+    },
+    safetySettings: [
+      { category: 'HARM_CATEGORY_HARASSMENT',        threshold: 'BLOCK_ONLY_HIGH' },
+      { category: 'HARM_CATEGORY_HATE_SPEECH',       threshold: 'BLOCK_ONLY_HIGH' },
+      { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT',  threshold: 'BLOCK_ONLY_HIGH' },
+      { category: 'HARM_CATEGORY_DANGEROUS_CONTENT',  threshold: 'BLOCK_ONLY_HIGH' }
+    ]
+  };
+
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  });
+
+  /* If 404, try fallback model */
+  if (res.status === 404) {
+    const fallbackUrl = API_BASE + '/' + GEMINI_FALLBACK_MODEL + ':generateContent?key=' + apiKey;
+    const fallbackRes = await fetch(fallbackUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    });
+    return await fallbackRes.json();
+  }
+
+  return await res.json();
+}
+
+function extractReply(response) {
+  try {
+    return response.candidates[0].content.parts[0].text;
+  } catch (e) {
+    return 'No he podido generar una respuesta. Por favor, intenta reformular tu pregunta.';
+  }
+}
+
+/** Convert basic markdown-like formatting to HTML */
+function formatReply(text) {
+  return text
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.+?)\*/g, '<em>$1</em>')
+    .replace(/`(.+?)`/g, '<code style="background:rgba(255,255,255,.08);padding:2px 6px;border-radius:4px;font-size:.85em;">$1</code>')
+    .replace(/^[-•]\s+(.+)$/gm, '&bull; $1')
+    .replace(/\n/g, '<br>');
+}
+
+/* ═══════════════════ ERROR HANDLING ═══════════════════ */
+function handleApiError(error) {
+  const code    = error.code    || 0;
+  const message = error.message || 'Error desconocido';
+  const status  = error.status  || '';
+
+  let userMessage = '';
+
+  if (code === 400 || status === 'INVALID_ARGUMENT') {
+    userMessage = 'La solicitud no es válida. Revisa que tu API Key sea correcta.<br><small>' + message + '</small>';
+  } else if (code === 401 || code === 403 || status === 'PERMISSION_DENIED' || status === 'UNAUTHENTICATED') {
+    userMessage = 'La API Key no es válida o no tiene permisos.<br>Ve a <a href="#config" style="color:var(--accent-light);font-weight:600;">⚙️ Configuración</a> y verifica tu clave.<br><small>' + message + '</small>';
+  } else if (code === 429 || status === 'RESOURCE_EXHAUSTED') {
+    userMessage = 'Se ha superado la cuota de solicitudes de la API.<br>Espera unos minutos e intenta de nuevo, o revisa tu plan en <a href="https://aistudio.google.com/" target="_blank" style="color:var(--accent-light);">Google AI Studio</a>.<br><small>' + message + '</small>';
+  } else if (code === 404 || status === 'NOT_FOUND') {
+    userMessage = 'El modelo de IA no está disponible actualmente.<br>Verifica tu API Key y que el modelo esté accesible.<br><small>' + message + '</small>';
+  } else if (code === 500 || code === 503 || status === 'INTERNAL' || status === 'UNAVAILABLE') {
+    userMessage = 'El servicio de Gemini no está disponible en este momento.<br>Intenta de nuevo en unos minutos.<br><small>' + message + '</small>';
+  } else {
+    userMessage = 'Ocurrió un error inesperado.<br><small>Código: ' + code + ' — ' + message + '</small>';
+  }
+
+  appendMessage(userMessage, 'error');
+
+  /* Remove last user message from history since it failed */
+  if (conversationHistory.length > 0 && conversationHistory[conversationHistory.length - 1].role === 'user') {
+    conversationHistory.pop();
+  }
+}
+
+function handleNetworkError(err) {
+  var msg;
+  if (!navigator.onLine) {
+    msg = 'No hay conexión a Internet.<br>Verifica tu conexión y vuelve a intentarlo.';
+  } else if (err.name === 'TypeError' && err.message.includes('fetch')) {
+    msg = 'No se pudo conectar con el servidor de Gemini.<br>Puede deberse a un problema de red o CORS.';
+  } else {
+    msg = 'Error de conexión: ' + (err.message || 'desconocido') + '.<br>Revisa tu red e intenta de nuevo.';
+  }
+  appendMessage(msg, 'error');
+
+  if (conversationHistory.length > 0 && conversationHistory[conversationHistory.length - 1].role === 'user') {
+    conversationHistory.pop();
+  }
+}
+
+/* ═══════════════════ INIT ═══════════════════ */
+document.addEventListener('DOMContentLoaded', function() {
+  var hasKey = !!getApiKey();
+  updateChatStatus(hasKey);
+  if (hasKey) {
+    showConfigStatus('✅ Ya tienes una clave guardada.', 'saved');
+  } else {
+    showConfigStatus('⚠️ Aún no has configurado tu API Key.', 'empty');
+  }
+});
+</script>
+</body>
+</html>
